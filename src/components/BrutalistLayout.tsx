@@ -6,7 +6,6 @@ import { cn } from '@/lib/utils';
 const navLinks = [
   { to: '/', text: 'Home' },
   { to: '/services', text: 'What We Do' },
-  { to: '/work', text: 'The Work' },
   { to: '/contact', text: 'Get A Quote' },
 ];
 const NavItem = ({ to, text, onClick }: { to: string; text: string; onClick?: () => void }) => (
