@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { NavLink, Outlet } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, HardHat } from 'lucide-react';
+import { Menu, X, Tractor } from 'lucide-react';
 import { cn } from '@/lib/utils';
 const navLinks = [
   { to: '/', text: 'Home' },
@@ -34,7 +34,7 @@ export function BrutalistLayout() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-20 md:h-24">
             <NavLink to="/" className="flex items-center gap-3">
-              <HardHat className="w-8 h-8 md:w-10 md:h-10 text-[#FF4500]" />
+              <Tractor className="w-8 h-8 md:w-10 md:h-10 text-[#FF4500]" />
               <span className="text-xl md:text-2xl font-black uppercase tracking-tighter">
                 Glenn's Iron & Earth
               </span>
