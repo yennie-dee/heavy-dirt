@@ -82,7 +82,7 @@ export function HomePage() {
                 Honest Work, <br />Heavy Machinery.
               </h2>
               <p className="mt-6 text-lg font-medium">
-                Meet Glenn. He's not a fan of fancy websites, but he's a big fan of getting the job done right. With years of experience and a fleet of powerful equipment, he can tackle any land-clearing or excavation project you throw at him. No nonsense, just results.
+                Meet Glenn. With years of experience and a fleet of powerful equipment, he can tackle any land-clearing or excavation project you throw at him. No nonsense, just results.
               </p>
               <BrutalButton asChild className="mt-8">
                 <Link to="/services">See What We Can Do</Link>
