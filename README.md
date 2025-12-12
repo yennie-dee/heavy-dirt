@@ -1,6 +1,6 @@
 # Glenn's Iron & Earth - Heavy Machinery Services
 
-[cloudflarebutton]
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/yennie-dee/glenn-s-iron-earth-heavy-machinery-services)
 
 A high-impact, brutalist portfolio website for Glenn's land clearing and excavation business. Featuring bold typography, raw aesthetics, and a lead-generation contact flow.
 
@@ -90,7 +90,7 @@ bun run deploy
 
 This builds the app and runs `wrangler deploy`.
 
-[cloudflarebutton]
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/yennie-dee/glenn-s-iron-earth-heavy-machinery-services)
 
 **Manual Deployment Steps**:
 1. Login to Wrangler: `wrangler login`
