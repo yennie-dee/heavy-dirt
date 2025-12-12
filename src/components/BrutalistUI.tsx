@@ -2,8 +2,8 @@ import React from 'react';
 import { Slot } from '@radix-ui/react-slot';
 import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@/lib/utils';
-import { Input } from '@/components/ui/input';
-import { Textarea } from '@/components/ui/textarea';
+import { Input, type InputProps } from '@/components/ui/input';
+import { Textarea, type TextareaProps } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
 // Brutal Card
 const BrutalCard = React.forwardRef<
@@ -59,7 +59,7 @@ const BrutalButton = React.forwardRef<HTMLButtonElement, BrutalButtonProps>(
 );
 BrutalButton.displayName = 'BrutalButton';
 // Brutal Input
-const BrutalInput = React.forwardRef<HTMLInputElement, React.InputHTMLAttributes<HTMLInputElement>>(
+const BrutalInput = React.forwardRef<HTMLInputElement, InputProps>(
   ({ className, ...props }, ref) => {
     return (
       <Input
@@ -75,7 +75,7 @@ const BrutalInput = React.forwardRef<HTMLInputElement, React.InputHTMLAttributes
 );
 BrutalInput.displayName = 'BrutalInput';
 // Brutal Textarea
-const BrutalTextarea = React.forwardRef<HTMLTextAreaElement, React.TextareaHTMLAttributes<HTMLTextAreaElement>>(
+const BrutalTextarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
   ({ className, ...props }, ref) => {
     return (
       <Textarea

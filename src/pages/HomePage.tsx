@@ -1,138 +1,119 @@
-// Home page of the app.
-// Currently a demo placeholder "please wait" screen.
-// Replace this file with your actual app UI. Do not delete it to use some other file as homepage. Simply replace the entire contents of this file.
-
-import { useEffect, useMemo, useState } from 'react'
-import { Sparkles } from 'lucide-react'
-
-import { ThemeToggle } from '@/components/ThemeToggle'
-import { HAS_TEMPLATE_DEMO, TemplateDemo } from '@/components/TemplateDemo'
-import { Button } from '@/components/ui/button'
-import { Toaster, toast } from '@/components/ui/sonner'
-
-function formatDuration(ms: number): string {
-  const total = Math.max(0, Math.floor(ms / 1000))
-  const m = Math.floor(total / 60)
-  const s = total % 60
-  return `${m}:${s.toString().padStart(2, '0')}`
-}
-
-export function HomePage() {
-  const [coins, setCoins] = useState(0)
-  const [isRunning, setIsRunning] = useState(false)
-  const [startedAt, setStartedAt] = useState<number | null>(null)
-  const [elapsedMs, setElapsedMs] = useState(0)
-
-  useEffect(() => {
-    if (!isRunning || startedAt === null) return
-
-    const t = setInterval(() => {
-      setElapsedMs(Date.now() - startedAt)
-    }, 250)
-
-    return () => clearInterval(t)
-  }, [isRunning, startedAt])
-
-  const formatted = useMemo(() => formatDuration(elapsedMs), [elapsedMs])
-
-  const onPleaseWait = () => {
-    setCoins((c) => c + 1)
-
-    if (!isRunning) {
-      // Resume from the current elapsed time
-      setStartedAt(Date.now() - elapsedMs)
-      setIsRunning(true)
-      toast.success('Building your app…', {
-        description: "Hang tight — we're setting everything up.",
-      })
-      return
-    }
-
-    setIsRunning(false)
-    toast.info('Still working…', {
-      description: 'You can come back in a moment.',
-    })
-  }
-
-  const onReset = () => {
-    setCoins(0)
-    setIsRunning(false)
-    setStartedAt(null)
-    setElapsedMs(0)
-    toast('Reset complete')
-  }
-
-  const onAddCoin = () => {
-    setCoins((c) => c + 1)
-    toast('Coin added')
-  }
-
+import React from 'react';
+import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
+import { ArrowRight, HardHat, Tractor, TreeDeciduous } from 'lucide-react';
+import { BrutalButton, BrutalCard, SectionHeader } from '@/components/BrutalistUI';
+const services = [
+  "LAND CLEARING", "STUMP GRINDING", "CULVERTS", "GRADING", "EXCAVATION", "DEMOLITION", "SITE PREP", "TRENCHING"
+];
+const Marquee = () => {
+  const marqueeVariants = {
+    animate: {
+      x: [0, -1035],
+      transition: {
+        x: {
+          repeat: Infinity,
+          repeatType: "loop",
+          duration: 20,
+          ease: "linear",
+        },
+      },
+    },
+  };
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center bg-background text-foreground p-4 overflow-hidden relative">
-      <ThemeToggle />
-      <div className="absolute inset-0 bg-gradient-rainbow opacity-10 dark:opacity-20 pointer-events-none" />
-
-      <div className="text-center space-y-8 relative z-10 animate-fade-in w-full">
-        <div className="flex justify-center">
-          <div className="w-16 h-16 rounded-2xl bg-gradient-primary flex items-center justify-center shadow-primary floating">
-            <Sparkles className="w-8 h-8 text-white rotating" />
-          </div>
-        </div>
-
-        <div className="space-y-3">
-          <h1 className="text-5xl md:text-7xl font-display font-bold text-balance leading-tight">
-            Creating your <span className="text-gradient">app</span>
-          </h1>
-          <p className="text-lg md:text-xl text-muted-foreground max-w-xl mx-auto text-pretty">
-            Your application would be ready soon.
-          </p>
-        </div>
-
-        {HAS_TEMPLATE_DEMO ? (
-          <div className="max-w-5xl mx-auto text-left">
-            <TemplateDemo />
-          </div>
-        ) : (
-          <>
-            <div className="flex justify-center gap-4">
-              <Button
-                size="lg"
-                onClick={onPleaseWait}
-                className="btn-gradient px-8 py-4 text-lg font-semibold hover:-translate-y-0.5 transition-all duration-200"
-                aria-live="polite"
-              >
-                Please Wait
-              </Button>
-            </div>
-
-            <div className="flex items-center justify-center gap-6 text-sm text-muted-foreground">
-              <div>
-                Time elapsed:{' '}
-                <span className="font-medium tabular-nums text-foreground">{formatted}</span>
-              </div>
-              <div>
-                Coins:{' '}
-                <span className="font-medium tabular-nums text-foreground">{coins}</span>
-              </div>
-            </div>
-
-            <div className="flex justify-center gap-2">
-              <Button variant="outline" size="sm" onClick={onReset}>
-                Reset
-              </Button>
-              <Button variant="outline" size="sm" onClick={onAddCoin}>
-                Add Coin
-              </Button>
-            </div>
-          </>
-        )}
-      </div>
-
-      <footer className="absolute bottom-8 text-center text-muted-foreground/80">
-        <p>Powered by Cloudflare</p>
-      </footer>
-
-      <Toaster richColors closeButton />
+    <div className="w-full overflow-x-hidden py-4 bg-black text-[#F0F0F0] border-y-4 border-[#FF4500]">
+      <motion.div
+        className="flex whitespace-nowrap"
+        variants={marqueeVariants}
+        animate="animate"
+      >
+        {[...services, ...services].map((service, index) => (
+          <span key={index} className="text-2xl font-black uppercase mx-8 tracking-tighter">
+            {service}
+          </span>
+        ))}
+      </motion.div>
     </div>
-  )
+  );
+};
+export function HomePage() {
+  return (
+    <div className="w-full">
+      {/* Hero Section */}
+      <section className="bg-[#F0F0F0]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 md:py-48 text-center">
+          <motion.h1 
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+            className="text-6xl sm:text-8xl lg:text-9xl font-black uppercase tracking-tighter"
+          >
+            We Move <span className="text-[#FF4500]">Earth</span>
+          </motion.h1>
+          <motion.p 
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.2 }}
+            className="mt-6 max-w-3xl mx-auto text-xl md:text-2xl font-medium"
+          >
+            Glenn's Iron & Earth provides heavy machinery services for any job, big or small. If you need it cleared, graded, or dug, we're the ones to call.
+          </motion.p>
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.4 }}
+            className="mt-12"
+          >
+            <BrutalButton asChild size="lg">
+              <Link to="/contact">
+                Get A Free Quote <ArrowRight className="ml-4 h-8 w-8" />
+              </Link>
+            </BrutalButton>
+          </motion.div>
+        </div>
+      </section>
+      <Marquee />
+      {/* About Section */}
+      <section className="bg-[#F0F0F0]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-32">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16 items-center">
+            <div>
+              <h2 className="text-5xl md:text-6xl font-black uppercase tracking-tighter">
+                Honest Work, <br />Heavy Machinery.
+              </h2>
+              <p className="mt-6 text-lg font-medium">
+                Meet Glenn. He's not a fan of fancy websites, but he's a big fan of getting the job done right. With years of experience and a fleet of powerful equipment, he can tackle any land-clearing or excavation project you throw at him. No nonsense, just results.
+              </p>
+              <BrutalButton asChild className="mt-8">
+                <Link to="/services">See What We Can Do</Link>
+              </BrutalButton>
+            </div>
+            <BrutalCard>
+              <img 
+                src="https://images.unsplash.com/photo-1580901373241-26b6ce39695f?q=80&w=2070&auto=format&fit=crop" 
+                alt="Excavator at work" 
+                className="w-full h-auto object-cover border-4 border-black"
+              />
+            </BrutalCard>
+          </div>
+        </div>
+      </section>
+      {/* Testimonial Section */}
+      <section className="bg-black text-[#F0F0F0]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-32">
+          <SectionHeader className="text-[#F0F0F0]">Don't Just Take Our Word</SectionHeader>
+          <div className="mt-16 max-w-3xl mx-auto">
+            <BrutalCard className="bg-black border-[#F0F0F0]">
+              <blockquote className="text-2xl md:text-3xl font-medium text-center">
+                “Glenn cleared our overgrown back lot in two days. What would have taken us a year of weekends, he handled professionally and efficiently. The guy's a machine, just like his Bobcat.”
+              </blockquote>
+              <cite className="block text-center mt-8 text-xl font-bold uppercase tracking-wider text-[#FF4500]">
+                - The Johnson Family
+              </cite>
+            </BrutalCard>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
 }

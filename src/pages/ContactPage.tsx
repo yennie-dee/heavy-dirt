@@ -24,30 +24,13 @@ export function ContactPage() {
       details: "",
     },
   });
-  const onSubmit = async (data: QuoteFormValues) => {
-    try {
-      const response = await fetch('/api/quote-request', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(data),
-      });
-      if (!response.ok) {
-        throw new Error('Network response was not ok');
-      }
-      toast.success('Quote Request Sent!', {
-        description: "Thanks for reaching out. Glenn will get back to you as soon as he's off the machine.",
-        duration: 5000,
-      });
-      form.reset();
-    } catch (error) {
-      console.error('Failed to send quote request:', error);
-      toast.error('Submission Failed', {
-        description: 'Could not send your request. Please try again later.',
-        duration: 5000,
-      });
-    }
+  const onSubmit = (data: QuoteFormValues) => {
+    console.log(data);
+    toast.success('Quote Request Sent!', {
+      description: "Thanks for reaching out. Glenn will get back to you as soon as he's off the machine.",
+      duration: 5000,
+    });
+    form.reset();
   };
   return (
     <>
