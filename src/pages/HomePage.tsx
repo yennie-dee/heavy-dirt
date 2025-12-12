@@ -1,13 +1,13 @@
 import React from 'react';
-import { motion } from 'framer-motion';
+import { motion, Variants } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { ArrowRight, HardHat, Tractor, TreeDeciduous } from 'lucide-react';
-import { BrutalButton, BrutalCard, SectionHeader } from '@/components/BrutalistUI';
+import { ArrowRight } from 'lucide-react';
+import { BrutalButton, BrutalCard } from '@/components/BrutalistUI';
 const services = [
   "LAND CLEARING", "STUMP GRINDING", "CULVERTS", "GRADING", "EXCAVATION", "DEMOLITION", "SITE PREP", "TRENCHING"
 ];
 const Marquee = () => {
-  const marqueeVariants = {
+  const marqueeVariants: Variants = {
     animate: {
       x: [0, -1035],
       transition: {
@@ -42,7 +42,7 @@ export function HomePage() {
       {/* Hero Section */}
       <section className="bg-[#F0F0F0]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 md:py-48 text-center">
-          <motion.h1 
+          <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
@@ -50,7 +50,7 @@ export function HomePage() {
           >
             We Move <span className="text-[#FF4500]">Earth</span>
           </motion.h1>
-          <motion.p 
+          <motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.2 }}
@@ -58,7 +58,7 @@ export function HomePage() {
           >
             Glenn's Iron & Earth provides heavy machinery services for any job, big or small. If you need it cleared, graded, or dug, we're the ones to call.
           </motion.p>
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.4 }}
@@ -89,9 +89,9 @@ export function HomePage() {
               </BrutalButton>
             </div>
             <BrutalCard>
-              <img 
-                src="https://images.unsplash.com/photo-1580901373241-26b6ce39695f?q=80&w=2070&auto=format&fit=crop" 
-                alt="Excavator at work" 
+              <img
+                src="https://images.unsplash.com/photo-1580901373241-26b6ce39695f?q=80&w=2070&auto=format&fit=crop"
+                alt="Excavator at work"
                 className="w-full h-auto object-cover border-4 border-black"
               />
             </BrutalCard>
@@ -101,7 +101,9 @@ export function HomePage() {
       {/* Testimonial Section */}
       <section className="bg-black text-[#F0F0F0]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-32">
-          <SectionHeader className="text-[#F0F0F0]">Don't Just Take Our Word</SectionHeader>
+          <h2 className="text-6xl md:text-8xl font-black uppercase tracking-tighter text-center text-[#F0F0F0]">
+            Don't Just Take Our Word
+          </h2>
           <div className="mt-16 max-w-3xl mx-auto">
             <BrutalCard className="bg-black border-[#F0F0F0]">
               <blockquote className="text-2xl md:text-3xl font-medium text-center">
