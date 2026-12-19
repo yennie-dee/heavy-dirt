@@ -1,11 +1,37 @@
-import React from 'react';
-import { motion, Variants } from 'framer-motion';
+import React, { useState, useEffect } from 'react';
+import { motion, Variants, AnimatePresence } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { BrutalButton, BrutalCard } from '@/components/BrutalistUI';
 const services = [
   "LAND CLEARING", "STUMP GRINDING", "CULVERTS", "GRADING", "EXCAVATION", "DEMOLITION", "SITE PREP", "TRENCHING"
 ];
+const rotatingWords = ["Earth", "Dirt", "Trees", "Stumps", "Debris", "Boulders", "Brush", "Rubble", "Fences", "Culverts"];
+const RotatingWord = () => {
+  const [currentIndex, setCurrentIndex] = useState(0);
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentIndex((prev) => (prev + 1) % rotatingWords.length);
+    }, 2000); // Change word every 2 seconds
+    return () => clearInterval(interval);
+  }, []);
+  return (
+    <span className="text-[#FF4500] inline-block relative">
+      <AnimatePresence mode="wait">
+        <motion.span
+          key={currentIndex}
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -20 }}
+          transition={{ duration: 0.3 }}
+          className="inline-block"
+        >
+          {rotatingWords[currentIndex]}
+        </motion.span>
+      </AnimatePresence>
+    </span>
+  );
+};
 const Marquee = () => {
   const marqueeVariants: Variants = {
     animate: {
@@ -48,7 +74,7 @@ export function HomePage() {
             transition={{ duration: 0.5 }}
             className="text-6xl sm:text-8xl lg:text-9xl font-black uppercase tracking-tighter"
           >
-            We Move <span className="text-[#FF4500]">Earth</span>
+            We Work <RotatingWord />
           </motion.h1>
           <motion.p
             initial={{ opacity: 0, y: 20 }}
@@ -56,7 +82,7 @@ export function HomePage() {
             transition={{ duration: 0.5, delay: 0.2 }}
             className="mt-6 max-w-3xl mx-auto text-xl md:text-2xl font-medium"
           >
-            Glenn's Iron & Earth provides heavy machinery services for any job, big or small. If you need it cleared, graded, or dug, we're the ones to call.
+            Heavy Dirt Work provides heavy machinery services for any job, big or small. If you need it cleared, graded, or dug, we're the ones to call.
           </motion.p>
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -90,8 +116,8 @@ export function HomePage() {
             </div>
             <BrutalCard>
               <img
-                src="https://images.unsplash.com/photo-1580901373241-26b6ce39695f?q=80&w=2070&auto=format&fit=crop"
-                alt="Excavator at work"
+                src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?q=80&w=2070&auto=format&fit=crop"
+                alt="Thick forest of trees"
                 className="w-full h-auto object-cover border-4 border-black"
               />
             </BrutalCard>

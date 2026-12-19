@@ -1,3 +1,16 @@
 
 # Bootstrap marker
 .bootstrap-complete
+node_modules
+
+# Local release files
+/.wrangler/
+/dist/
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+*.pem
+*.key
+*.tsbuildinfo

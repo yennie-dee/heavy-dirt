@@ -1,12 +1,12 @@
-# Glenn's Iron & Earth - Heavy Machinery Services
+# Heavy Dirt Work - Land Clearing & Excavation Services
 
 [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/yennie-dee/glenn-s-iron-earth-heavy-machinery-services)
 
-A high-impact, brutalist portfolio website for Glenn's land clearing and excavation business. Featuring bold typography, raw aesthetics, and a lead-generation contact flow.
+A high-impact, brutalist portfolio website for heavy machinery and land clearing services. Featuring bold typography, raw aesthetics, and a lead-generation contact flow.
 
 ## Overview
 
-Glenn's Iron & Earth showcases heavy machinery services including land clearing, stump grinding, culvert installation, tree removal, mowing, and more. This visually striking site uses a brutalist design philosophy with high-contrast colors (Safety Orange #FF4500, Stark Black #000000, Concrete White #F0F0F0), massive typography, and aggressive interactions to reflect the raw power of the work.
+Heavy Dirt Work showcases professional heavy machinery services including land clearing, stump grinding, culvert installation, excavation, grading, demolition, site prep, and trenching. This visually striking site uses a brutalist design philosophy with high-contrast colors (Safety Orange #FF4500, Stark Black #000000, Concrete White #F0F0F0), massive typography, and aggressive interactions to reflect the raw power of the work.
 
 Key pages:
 - **Home/Landing**: Massive hero with value proposition and services marquee.
@@ -47,7 +47,7 @@ Key pages:
 1. Clone the repository:
    ```
    git clone <repository-url>
-   cd glenns-iron-works
+   cd heavy-dirt
    ```
 
 2. Install dependencies:
@@ -82,21 +82,21 @@ Example contact form submission flow:
 
 ## Deployment
 
-Deploy to Cloudflare Pages/Workers with one command:
+Deploy to Cloudflare Pages project "heavy-dirt" with one command:
 
 ```
 bun run deploy
 ```
 
-This builds the app and runs `wrangler deploy`.
+This builds the app, backs up the clean main commit to yennie-dee/heavy-dirt, verifies the GitHub revision and deploys to the Cloudflare Pages project "heavy-dirt" using `wrangler pages deploy`.
 
 [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/yennie-dee/glenn-s-iron-earth-heavy-machinery-services)
 
 **Manual Deployment Steps**:
 1. Login to Wrangler: `wrangler login`
-2. Configure `wrangler.jsonc` and `wrangler.toml` if needed.
-3. Deploy: `bun run build && wrangler deploy`
-4. Assets are served via Cloudflare with SPA routing.
+2. Build the app: `bun run build`
+3. Deploy to Pages: `bun run deploy`
+4. Assets are served via Cloudflare Pages with SPA routing.
 
 ## Project Structure
 
@@ -124,7 +124,7 @@ MIT License. See [LICENSE](LICENSE) for details.
 
 ## Support
 
-Built with ❤️ for Glenn's business. For issues, open a GitHub issue.
+Built with ❤️ for Heavy Dirt Work. For issues, open a GitHub issue.
 
 ---
 

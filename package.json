@@ -8,7 +8,7 @@
     "build": "vite build",
     "lint": "eslint --cache -f json --quiet .",
     "preview": "bun run build && vite preview --host 0.0.0.0 --port ${PORT:-4173}",
-    "deploy": "bun run build && wrangler deploy",
+    "deploy": "node scripts/release-sync.mjs && wrangler pages deploy dist/client --project-name=heavy-dirt",
     "cf-typegen": "wrangler types",
     "prepare": "bun .bootstrap.js || true"
   },

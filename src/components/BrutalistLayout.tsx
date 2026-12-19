@@ -35,7 +35,7 @@ export function BrutalistLayout() {
             <NavLink to="/" className="flex items-center gap-3">
               <Tractor className="w-8 h-8 md:w-10 md:h-10 text-[#FF4500]" />
               <span className="text-xl md:text-2xl font-black uppercase tracking-tighter">
-                Glenn's Iron & Earth
+                Heavy Dirt Work
               </span>
             </NavLink>
             <nav className="hidden md:flex items-center space-x-2">
@@ -94,8 +94,7 @@ export function BrutalistLayout() {
               </p>
             </div>
             <div className="text-lg font-medium">
-              <p>Built with ❤️ at Cloudflare</p>
-              <p>&copy; {new Date().getFullYear()} Glenn's Iron & Earth. All Rights Reserved.</p>
+              <p>&copy; {new Date().getFullYear()} Heavy Dirt Work. All Rights Reserved.</p>
             </div>
           </div>
         </div>
